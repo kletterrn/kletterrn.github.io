@@ -1,0 +1,162 @@
+/* Homepage as light through a prism: one beam (the hero) splits into three bands.
+   Each band carries its own spectral line down the left margin and ends it where the band ends. */
+.portfolio-home{--band-white:var(--text);--band-ember:var(--ember);--band-rose:var(--rose);--band-line:calc(var(--gutter)/2 - 5px)}
+
+/* Hero film (hero-film.js): the glass bolt from the hero photograph, path-traced in Blender (tools/hero_film.py):
+   an idle loop at the top of the page, then a film played by scroll. The canvas sits in the photograph's box.
+   Unless motion is reduced, the picture in that box is the film's first frame (index.html), drawn as the
+   canvas draws it, so the canvas takes over without any visible change. */
+.hero-crystal picture{display:block}
+/* soft edges, so glass near the frame border fades instead of being cut */
+.hero-film{position:absolute;inset:0;width:100%;height:100%;opacity:0;mask-image:linear-gradient(90deg,transparent,#060409 9%,#060409 91%,transparent),linear-gradient(transparent,#060409 9%,#060409 91%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(90deg,transparent,#060409 9%,#060409 91%,transparent),linear-gradient(transparent,#060409 9%,#060409 91%,transparent);-webkit-mask-composite:source-in}
+@media(prefers-reduced-motion:no-preference){
+.portfolio-home .hero-crystal{transform:translate(-50%,-50%);mix-blend-mode:normal}
+.portfolio-home .hero-crystal img{filter:none;mask-image:linear-gradient(90deg,transparent,#060409 9%,#060409 91%,transparent),linear-gradient(transparent,#060409 9%,#060409 91%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(90deg,transparent,#060409 9%,#060409 91%,transparent),linear-gradient(transparent,#060409 9%,#060409 91%,transparent);-webkit-mask-composite:source-in}
+.portfolio-home .hero-crystal-light{display:none}
+}
+/* takes over from the first frame in place and stays lit to the end; the stage then scrolls away with it */
+.has-hero-film .hero-film{opacity:1}
+.has-hero-film .hero-crystal img{opacity:0}
+/* the film sits above the cursor effect and covers it with the glass's own silhouette (frame alpha),
+   below the text; hero-film.js paints the side shade onto the glass. The photograph's scroll drift
+   and outline mask don't apply to a moving film. */
+.code-hero.has-hero-film .hero-crystal{z-index:3;transform:translate(-50%,-50%);mix-blend-mode:normal}
+.has-hero-film .code-field{mask-image:none;-webkit-mask-image:none}
+/* wide screens pin a longer stage: the text leaves, the bolt moves to centre and the side shade lifts */
+@media(min-width:1101px) and (prefers-reduced-motion:no-preference){
+.portfolio-home .code-hero.has-hero-film{height:calc(320svh - 95px)}
+.has-hero-film .hero-crystal{translate:calc(var(--film-centre,0) * -11vw) 0}
+.has-hero-film .hero-editorial-title,.has-hero-film .hero-editorial-lower,.has-hero-film .hero-editorial-foot{opacity:calc(1 - (var(--film,0) - .04) * 6)}
+.has-hero-film.is-film-deep .hero-editorial-title,.has-hero-film.is-film-deep .hero-editorial-lower,.has-hero-film.is-film-deep .hero-editorial-foot{visibility:hidden}
+.has-hero-film .hero-scene::after{opacity:calc(1 - var(--film,0) * 3)}
+}
+
+/* Phishing Detector (project 03) carries the third band colour; its screenshot reuses the Ignis browser frame */
+.project-phish{background:radial-gradient(ellipse at 80% 5%,#ffa1bb4d,transparent 60%),linear-gradient(140deg,#c43a6c,#93264f);color:#fff7f1}
+.project-phish .ignis-display{box-shadow:0 22px 65px #5f002c5c}
+.project-phish:hover .project-arrow{color:#93264f}
+
+/* Bands */
+.portfolio-home .band{position:relative;padding-block:clamp(88px,11vw,150px)}
+.portfolio-home .band::before{content:"";position:absolute;top:0;bottom:0;left:var(--band-line);width:9px;pointer-events:none;transform-origin:top}
+.portfolio-home .band-ice::before{background:
+  linear-gradient(transparent,var(--band-white) 6%,var(--band-white) 82%,transparent) 0 0/1px 100% no-repeat,
+  linear-gradient(transparent,var(--band-ember) 6%) 4px 0/1px 100% no-repeat,
+  linear-gradient(transparent,var(--band-rose) 6%) 8px 0/1px 100% no-repeat}
+.portfolio-home .band-cobalt::before{background:
+  linear-gradient(var(--band-ember),var(--band-ember) 82%,transparent) 4px 0/1px 100% no-repeat,
+  linear-gradient(var(--band-rose),var(--band-rose)) 8px 0/1px 100% no-repeat}
+.portfolio-home .band-violet::before{background:
+  linear-gradient(var(--band-rose),var(--band-rose) 78%,transparent) 8px 0/1px 100% no-repeat}
+
+.portfolio-home .band-head{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:24px 48px;margin-bottom:clamp(44px,5vw,72px)}
+/* a short tick leaves the band's line and points at its heading */
+.portfolio-home .band-head::before{content:"";position:absolute;top:.62em;right:100%;width:calc(var(--gutter) - var(--band-line) - 14px);height:1px;font-size:clamp(46px,6.4vw,104px)}
+.portfolio-home .band-ice .band-head::before{background:var(--band-white);margin-right:14px}
+.portfolio-home .band-cobalt .band-head::before{width:calc(var(--gutter) - var(--band-line) - 18px);background:var(--band-ember);margin-right:14px}
+.portfolio-home .band-violet .band-head::before{width:calc(var(--gutter) - var(--band-line) - 22px);background:var(--band-rose);margin-right:14px}
+.portfolio-home .band-head h2{font-size:clamp(46px,6.4vw,104px);font-weight:600;letter-spacing:-.055em;line-height:.92;text-wrap:balance}
+.portfolio-home .band-head p{max-width:36ch;padding-bottom:.5em;font-size:17px;line-height:1.5;color:var(--text-secondary);text-wrap:pretty}
+
+/* Band 2: how I work. An introduction, then a pinned story where three practices take the stage in turn.
+   Without the pinned mode (narrow screens, reduced motion, no script) the scenes simply stack. */
+.how-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
+.how-lead{max-width:26ch;font-size:clamp(26px,2.7vw,40px);line-height:1.22;letter-spacing:-.028em}
+.how-intro-side p{max-width:52ch;font-size:17px;line-height:1.6;color:var(--text-secondary)}
+.how-facts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:36px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.how-facts dt{font-size:14px;color:var(--muted)}
+.how-facts dd{margin:6px 0 0;font-size:17px;line-height:1.4}
+.how-story{position:relative;margin-top:clamp(80px,10vw,150px)}
+.how-stage{display:grid;gap:clamp(72px,9vw,120px)}
+.how-scene{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,88px);align-items:center}
+.how-scene h3{font-size:clamp(42px,5.4vw,86px);font-weight:600;letter-spacing:-.052em;line-height:.94;text-wrap:balance}
+.how-scene h3::before{content:"";display:block;width:56px;height:2px;margin-bottom:30px;background:var(--tone);box-shadow:0 0 18px var(--tone)}
+.how-copy>p{max-width:40ch;margin-top:24px;font-size:17px;line-height:1.55;color:var(--text-secondary)}
+.how-copy>.how-stack{margin-top:18px;font:13px/1.6 var(--mono);color:var(--glow)}
+/* each principle is backed by evidence from the projects: decisions, measured results, progress between versions */
+.how-decisions,.how-progress{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.how-decisions li,.how-progress li{position:relative;padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line)}
+.how-decisions li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:baseline}
+.how-decisions p{font-size:clamp(19px,1.55vw,24px);line-height:1.35;letter-spacing:-.015em;text-wrap:pretty}
+.how-progress p{max-width:26ch;text-wrap:balance;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(28px,2.7vw,44px);line-height:1.08}
+.how-progress span{display:block;margin-top:12px}
+.how-figures{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+.how-figures dt,.how-figures dd{position:relative;padding:clamp(18px,2.2vw,28px) 0;border-bottom:1px solid var(--line)}
+.how-figures dt{padding-right:clamp(20px,2.6vw,44px);font-size:clamp(38px,3.8vw,64px);font-weight:600;letter-spacing:-.05em;line-height:.9;white-space:nowrap;font-variant-numeric:tabular-nums}
+.how-figures dd{display:flex;flex-direction:column;justify-content:center;margin:0;font-size:16px;line-height:1.45;color:var(--text-secondary);text-wrap:pretty}
+.how-figures dd span{margin-top:6px}
+.how-decisions span,.how-progress span,.how-figures dd span{font:12px/1.4 var(--mono);color:var(--muted)}
+/* a short stroke of the scene's colour opens each item */
+.how-decisions li::before,.how-progress li::before,.how-figures dt::before{content:"";position:absolute;left:0;top:-1px;width:44px;height:1px;background:var(--tone)}
+.how-meter{display:none}
+
+/* pinned mode, switched on by scroll-scenes.js */
+.has-how-story .how-story{height:calc(100svh + 3 * 85svh)}
+.has-how-story .how-stage{position:sticky;top:95px;height:calc(100svh - 95px);grid-template-areas:"stage";align-content:center;gap:0}
+.has-how-story .how-scene{grid-area:stage;opacity:0;pointer-events:none;transition:opacity .6s}
+.has-how-story .how-scene.is-active{opacity:1;pointer-events:auto}
+.has-how-story .how-copy>*{opacity:0;transform:translateY(38px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.has-how-story .is-active .how-copy>*{opacity:1;transform:none}
+.has-how-story .is-active .how-copy>:nth-child(2){transition-delay:.08s}
+.has-how-story .is-active .how-copy>:nth-child(3){transition-delay:.16s}
+.has-how-story .how-proof>*{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.has-how-story .is-active .how-proof>*{opacity:1;transform:none}
+.has-how-story .is-active .how-decisions>:nth-child(2),.has-how-story .is-active .how-progress>:nth-child(2),.has-how-story .is-active .how-figures>:nth-child(n+3){transition-delay:.12s}
+.has-how-story .is-active .how-decisions>:nth-child(3),.has-how-story .is-active .how-progress>:nth-child(3),.has-how-story .is-active .how-figures>:nth-child(n+5){transition-delay:.24s}
+.has-how-story .how-meter{position:absolute;left:0;right:0;bottom:clamp(24px,4vh,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.how-meter i{position:relative;height:2px;overflow:hidden;background:var(--line)}
+.how-meter i::after{content:"";position:absolute;inset:0;background:var(--tone);transform:scaleX(var(--fill,0));transform-origin:left}
+
+/* Band 3 keeps the carousel; only its active markers take the band colour */
+/* the carousel stylesheet places #security-title in column 2 of its old heading grid */
+.portfolio-home .band-head #security-title{grid-column:auto;font-size:clamp(46px,6.4vw,104px)}
+.portfolio-home .band-violet .security-project-choice::after{background:var(--band-rose)}
+.portfolio-home .band-violet .security-browser-status{color:#f89cb6}
+
+/* Contact: the line ends here */
+.contact-band{padding-block:clamp(96px,12vw,170px) clamp(80px,9vw,130px)}
+.contact-band h2{max-width:16ch;font-size:clamp(46px,6.4vw,104px);font-weight:600;letter-spacing:-.055em;line-height:.92;text-wrap:balance}
+.contact-band-intro{max-width:44ch;margin-top:28px;font-size:17px;line-height:1.5;color:var(--text-secondary)}
+.contact-band-mail{display:inline-block;margin-top:clamp(40px,5vw,64px);font-size:clamp(26px,3.6vw,52px);letter-spacing:-.035em;line-height:1.1;overflow-wrap:anywhere;background:linear-gradient(var(--band-ember),var(--band-ember)) 0 100%/0 2px no-repeat;padding-bottom:6px;transition:background-size .35s}
+.contact-band-mail:hover{background-size:100% 2px}
+.contact-band-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;margin-top:28px}
+.contact-band-actions a,.contact-band .copy-email{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;font:15px/1.4 var(--font);color:var(--text);border-bottom:1px solid var(--line-accent)}
+.contact-band-actions a:hover,.contact-band .copy-email:hover{border-color:var(--text)}
+.contact-band .copy-status{margin-top:12px;color:var(--glow)}
+
+/* Orion in 3D (orion-3d.js): the canvas replaces the static render once the model is ready */
+.orion-3d{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;opacity:0;animation:orion-in .9s .1s ease forwards}
+@keyframes orion-in{to{opacity:1}}
+.has-orion-3d .orion-display{opacity:0;transition:opacity .6s}
+.portfolio-home .has-orion-3d{cursor:grab}
+.portfolio-home .has-orion-3d.is-dragging{cursor:grabbing;user-select:none}
+.portfolio-home .has-orion-3d .project-hover{display:none}
+
+/* Scroll scenes (scroll-scenes.js): a band of spectral light crosses each heading and leaves it lit */
+.has-scroll-scenes .band-head h2,.has-scroll-scenes .contact-band h2{
+  color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,var(--text) 0 40%,var(--glow) 46%,var(--band-ember) 50%,var(--band-rose) 54%,#383343 60% 100%);
+  background-size:280% 100%;background-repeat:no-repeat;
+  background-position:calc((1 - var(--sweep,1)) * 100%) 0;
+  /* the clipped background only paints inside the box, and these headings set a line-height tighter than the
+     type, so give descenders (the g of "Design"), commas and umlauts room and take it back with the margin */
+  padding:.12em 0 .2em;margin:-.12em 0 -.2em}
+/* the Ignis screen rises from lying back to upright as it scrolls in */
+.has-scroll-scenes .project-ignis{perspective:1400px}
+.has-scroll-scenes .project-ignis .ignis-display{transform-origin:50% 100%;rotate:x calc(var(--rise,0) * 32deg);translate:0 calc(var(--rise,0) * 70px)}
+@media(forced-colors:active){.has-scroll-scenes .band-head h2,.has-scroll-scenes .contact-band h2{background:none;color:CanvasText}}
+
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .portfolio-home .band::before{animation:band-draw linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    @keyframes band-draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  }
+}
+
+@media(max-width:1000px){.portfolio-home .band-head,.how-intro,.how-scene{grid-template-columns:1fr}.portfolio-home .band-head p{padding-bottom:0}}
+@media(max-width:760px){
+  .portfolio-home{--band-line:6px}
+  .portfolio-home .band-head::before{display:none}
+  .how-facts{grid-template-columns:1fr}
+}
+@media print{.hero-film,.portfolio-home .band::before{display:none}}
