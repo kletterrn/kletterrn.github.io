@@ -14,7 +14,7 @@
   section.dataset.heroText=text.replace('\n',' ');section.dataset.heroPhase=phase;
  }
  function pause(){if(timer===null)return;clearTimeout(timer);timer=null;remaining=Math.max(0,due-performance.now());}
- function sync(){if(!visible||document.hidden||reduced.matches){pause();return;}if(timer!==null)return;due=performance.now()+remaining;timer=setTimeout(step,remaining);}
+ function sync(){if(!visible||document.hidden||reduced.matches||/is-loading|is-leaving/.test(document.documentElement.className)){pause();return;}if(timer!==null)return;due=performance.now()+remaining;timer=setTimeout(step,remaining);}
  function step(){
   timer=null;if(phase==='hold')phase='deleting';
   if(phase==='deleting'){length--;if(length===0)phase='blank';}
@@ -23,7 +23,7 @@
   remaining=phase==='hold'?holdMs:phase==='blank'?blankMs:phase==='deleting'?deleteMs:typeMs;paint();sync();
  }
  function reset(){pause();phrase=reduced.matches?1:0;length=phrases[phrase].length;phase='hold';remaining=holdMs;paint();sync();}
- document.addEventListener('visibilitychange',sync);addEventListener('pageshow',sync);reduced.addEventListener('change',reset);
+ document.addEventListener('visibilitychange',sync);document.addEventListener('site:ready',sync);addEventListener('pageshow',sync);reduced.addEventListener('change',reset);
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(section);
  reset();
 })();

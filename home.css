@@ -160,3 +160,31 @@
   .how-facts{grid-template-columns:1fr}
 }
 @media print{.hero-film,.portfolio-home .band::before{display:none}}
+
+/* Loader (index.html), in the site's own terms: the dk mark in the middle of the page warms up, the palette's
+   heat rising through it as the hero film downloads, with the count set like the headings and its % in the
+   hero's serif and glow. It fades into the page when the film is ready. Without the is-loading class (no
+   script, reduced motion, Save-Data) it never shows. */
+@property --load{syntax:'<number>';inherits:true;initial-value:0}
+html:has(.portfolio-home){scrollbar-gutter:stable}
+.site-loader{display:none}
+.is-loading,.is-loading body{overflow:hidden}
+.is-loading .site-loader,.is-leaving .site-loader{position:fixed;inset:0;z-index:300;background:var(--bg);transition:--load .5s cubic-bezier(.3,0,.2,1)}
+/* the dk mark warms up: a cold mark, and the palette's heat rising through it with the download */
+.is-loading .site-loader,.is-leaving .site-loader{display:grid;place-items:center}
+.loader-core{display:grid;justify-items:center;gap:22px;animation:ld-in .8s ease both}
+.loader-mark{position:relative;width:clamp(120px,14vw,168px);aspect-ratio:88/68}
+.loader-mark i{position:absolute;inset:0;-webkit-mask:url(/assets/brand-mark.svg) center/contain no-repeat;mask:url(/assets/brand-mark.svg) center/contain no-repeat}
+.loader-mark-cold{background:var(--line-accent)}
+.loader-mark-heat{background:linear-gradient(to top,var(--iris),var(--rose) 40%,var(--ember) 70%,var(--glow));
+  clip-path:inset(calc(100% - var(--load) * 100%) 0 0 0);filter:drop-shadow(0 0 18px #ff6a3d55)}
+.loader-pct{font:600 clamp(40px,4.4vw,60px)/.9 var(--font);letter-spacing:-.05em;color:var(--text);font-variant-numeric:tabular-nums;margin-top:8px}
+.loader-unit{font:400 .6em/1 'Instrument Serif',Georgia,serif;letter-spacing:0;color:var(--glow);margin-left:.06em}
+.loader-label{font:12px/1 var(--mono);letter-spacing:.06em;color:var(--muted)}
+@keyframes ld-in{from{opacity:0;transform:translateY(8px)}}
+.is-leaving .site-loader{opacity:0;transition:opacity .7s ease}
+/* the header and hero text fade in once the loader has gone, so the typing starts in view */
+.is-loading .header,.is-leaving .header,.is-loading .code-hero .hero-editorial-inner,.is-leaving .code-hero .hero-editorial-inner{opacity:0}
+.is-revealed .header,.is-revealed .code-hero .hero-editorial-inner{animation:ld-reveal .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ld-reveal{from{opacity:0}}
+@media(forced-colors:active){.loader-mark-heat{background:CanvasText}}

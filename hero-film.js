@@ -5,7 +5,9 @@
    shade, so that shade is painted onto the glass here.
    The page itself already shows the film's first frame (the picture in index.html), so the canvas
    takes over in place with nothing to swap. Reduced motion keeps the photograph; Save-Data keeps
-   the first frame as a still. */
+   the first frame as a still. While the page's loader is up (index.html), downloading starts at once and
+   progress is reported to it: herofilm:progress (0..1) and herofilm:ready, once the loop and the scroll
+   film's key frames are here (or have failed). */
 (() => {
  const hero = document.querySelector('.portfolio-home .code-hero');
  const art = hero?.querySelector('.hero-crystal');
@@ -55,9 +57,17 @@
  for (let i = 0; i <= loop.last; i += loop.step) queue.push([loop, i]);
  const loopTotal = queue.length;
  const seen = new Set([0]);
- for (const k of [24, 12, 6, 3, 1]) for (let i = 0; i <= scroll.last; i += k * scroll.step) if (!seen.has(i)) { seen.add(i); queue.push([scroll, i]); }
- if (!seen.has(scroll.last)) queue.splice(loopTotal, 0, [scroll, scroll.last]);
- let active = 0;
+ const pass = k => { for (let i = 0; i <= scroll.last; i += k * scroll.step) if (!seen.has(i)) { seen.add(i); queue.push([scroll, i]); } };
+ pass(24);
+ if (!seen.has(scroll.last)) { seen.add(scroll.last); queue.push([scroll, scroll.last]); }
+ // what the loader waits for: the whole loop and the scroll film's key frames
+ const essential = queue.length;
+ for (const k of [12, 6, 3, 1]) pass(k);
+ let active = 0, settled = 0;
+ const report = () => {
+  document.dispatchEvent(new CustomEvent('herofilm:progress', {detail: Math.min(1, settled / essential)}));
+  if (settled === essential) document.dispatchEvent(new Event('herofilm:ready'));
+ };
  function pump() {
   while (active < 6 && queue.length) {
    const [t, i] = queue.shift();
@@ -70,7 +80,7 @@
      wake();
     })
     .catch(() => {})
-    .finally(() => { active--; pump(); });
+    .finally(() => { active--; if (settled < essential) { settled++; report(); } pump(); });
   }
  }
 
@@ -200,9 +210,10 @@
   // paint the first frame now and hand over in the same frame: the canvas covers the picture exactly
   draw(performance.now());
   hero.classList.add('has-hero-film');
-  // the rest loads once the page itself has finished
+  // the rest loads once the page itself has finished, or at once while the loader waits for it
   const rest = () => pump();
-  if (document.readyState === 'complete') setTimeout(rest, 200); else addEventListener('load', () => setTimeout(rest, 200), {once: true});
+  if (document.documentElement.classList.contains('is-loading')) rest();
+  else if (document.readyState === 'complete') setTimeout(rest, 200); else addEventListener('load', () => setTimeout(rest, 200), {once: true});
  }
 
  addEventListener('scroll', wake, {passive: true});
@@ -216,5 +227,5 @@
  (still ? still.decode() : Promise.reject())
   .then(() => still.currentSrc.includes(`/assets/hero-film/scroll-${size}/001.webp`) ? createImageBitmap(still) : first(), first)
   .then(bitmap => { scroll.bitmaps.set(0, bitmap); begin(); })
-  .catch(() => {});
+  .catch(() => document.dispatchEvent(new Event('herofilm:ready')));
 })();
