@@ -1,5 +1,153 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#120e1b"><meta name="color-scheme" content="dark"><title>Project Ignis — David Khaliqi</title><meta name="description" content="Satellite observations arrive as coordinates, timestamps, and metadata. Ignis brings them into a map, so their location and timing become easier to explore."><meta property="og:title" content="Project Ignis — David Khaliqi"><meta property="og:description" content="Satellite observations arrive as coordinates, timestamps, and metadata. Ignis brings them into a map, so their location and timing become easier to explore."><meta property="og:type" content="website"><meta property="og:url" content="https://kletterrn.github.io/work/ignis/"><link rel="canonical" href="https://kletterrn.github.io/work/ignis/"><link rel="icon" href="/assets/favicon.svg?v=76a070f7f8d7" type="image/svg+xml"><link rel="stylesheet" href="/fonts.css?v=a8eea4087264"><link rel="stylesheet" href="/styles.css?v=96e299bea2d4"><script src="/app.js" defer></script><link rel="stylesheet" href="/brand.css?v=231fcc3b1383"><link rel="stylesheet" href="/engineering.css?v=c2eb79922bef"></head><body id="top"><a class="skip" href="#main">Skip to content</a><div class="read-progress" aria-hidden="true"></div><header class="header"><div class="header-inner wrap"><a class="wordmark" href="/" aria-label="David Khaliqi, home"><img src="/assets/brand-mark.svg?v=b3e1daabebbf" width="88" height="68" alt=""></a><a class="header-role" href="/#about">Independent mind.<br>Design & development.</a><nav id="navigation" class="navigation" aria-label="Main navigation"><a href="/#work">Work</a><a href="/#about">About</a><a href="/cv/en/">CV</a><a href="/#contact">Let’s talk <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></nav><button class="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button"><span>Menu</span><i aria-hidden="true"></i></button></div></header><main id="main" class="case-main"><section class="case-hero wrap"><a class="case-back" href="/#work">← Back to selected work</a><div class="case-eyebrow"><p class="label">01 / Web application</p><span class="project-state">Public field pilot</span></div><h1>PROJECT IGNIS<span>.</span></h1><div class="case-lead"><h2>FROM DATA<br>TO PERSPECTIVE.</h2><p>Satellite observations arrive as coordinates, timestamps, and metadata. Ignis brings them into a map, so their location and timing become easier to explore.</p></div><dl class="case-meta"><div><dt>Focus</dt><dd>Web development & interface design</dd></div><div><dt>Tools & practice</dt><dd>Python / MapLibre / WebGL / NASA FIRMS</dd></div><div><dt>Type</dt><dd>ADA Bootcamp project · Continued independently</dd></div></dl></section><div class="wrap"><figure class="case-image ignis-image"><a href="/assets/project-ignis-spread.webp" data-zoom aria-label="Expand the Ignis spread model screenshot"><img src="/assets/project-ignis-spread.webp" width="1780" height="1364" alt="Project Ignis spread model: a modelled forest fire with smoke on 3D terrain in Brandenburg, with the villages it would reach"></a><figcaption class="label">CURRENT PUBLIC PLATFORM · SPREAD MODEL IN 3D / SELECT TO EXPAND</figcaption></figure><section class="case-contributions" aria-labelledby="contribution-title"><div><p class="label">My role / Project contributions</p><h2 id="contribution-title">What I worked on.</h2><a class="project-code" href="https://github.com/kletterrn/Ignis" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/github.svg" width="20" height="20" alt="">View project code on GitHub <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div><ul><li>Started Project Ignis as my ADA Bootcamp final project, using NASA FIRMS heat observations; continued it independently with a Python operator console and a public web interface.</li><li>Worked through the move from a Streamlit/Folium prototype to a Flask application, with a focus on loading and interaction.</li><li>Shaped the German interface around a map, observation details and time filters, and examined cases where satellite detections can be misleading.</li></ul></section><div class="case-editorial"><aside class="case-sidebar"><p class="label">Inside the project</p><nav aria-label="Case study sections"><a href="#engineering"><span>↗</span>Architecture & demo</a><a href="#challenge"><span>01</span>The challenge</a><a href="#process"><span>02</span>The process</a><a href="#decisions"><span>03</span>The decisions</a><a href="#status"><span>04</span>Where it stands</a></nav><a class="case-mail" href="mailto:davidkhaliqi05@gmail.com">Ask me about it <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></aside><div class="case-sections"><section class="case-section engineering-section" id="engineering" aria-labelledby="engineering-title"><p class="label">Engineering evidence / Current public source</p><h2 id="engineering-title">FOLLOW THE DATA.</h2><p>Ignis grew well beyond its first Flask map. The current version separates collection, local review and public access. This diagram documents the repository architecture; it is not a production-readiness certification.</p>
-<div class="evidence-actions"><a class="evidence-primary" href="https://kletterrn.github.io/Ignis/" target="_blank" rel="noopener noreferrer">Open public demo <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a><a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/README.md" target="_blank" rel="noopener noreferrer">Read the setup & workflow <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div><p class="evidence-note">Public field pilot · Check the feed status and data age in the app. Heat observations are not confirmed wildfires.</p>
-<figure class="architecture" aria-labelledby="architecture-title"><figcaption id="architecture-title">Two input paths. One public read interface.</figcaption><div class="architecture-grid"><div class="architecture-node architecture-input"><span class="label">01 / Scheduled collection</span><h3>Python collector</h3><p>NASA FIRMS + weather → validate → local SQLite → authenticated ingest.</p></div><div class="architecture-node architecture-input"><span class="label">02 / Human review</span><h3>Local Flask console</h3><p>Evidence + mapped perimeters → explicit review → publication outbox.</p></div><div class="architecture-node architecture-cloud"><span class="label">03 / Shared API</span><h3>Worker · D1 · R2</h3><p>Role-specific validation; records in D1, selected evidence images in R2. Published incidents and approved perimeters are exposed through read endpoints.</p></div><div class="architecture-node architecture-output"><span class="label">04 / Public interface</span><h3>GitHub Pages</h3><p>The browser fetches observations and approved content from the separate API. Pages serves the frontend; it does not execute Python.</p></div></div><p class="evidence-note">Arrows describe data direction. Public browser reads are separate from authenticated service writes.</p></figure>
-<ol class="engineering-steps"><li><h3>Validate before display</h3><p>The FIRMS parser checks CSV headers, coordinates, finite values and UTC timestamps. Malformed rows cause an explicit error rather than an apparently complete feed.</p><a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/providers/nasa_firms.py" target="_blank" rel="noopener noreferrer">Inspect CSV validation <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li><li><h3>Preserve source and state</h3><p>The collector records acquisition/retrieval times and source status, gives observations stable IDs and queues batches for authenticated upload. The local outbox retains failed deliveries for retry.</p><a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/services/collector.py" target="_blank" rel="noopener noreferrer">Inspect collection & retry <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li><li><h3>Filter at the read boundary</h3><p>The public observations endpoint accepts 1, 6, 12 or 24 hours and known sources. It reports source availability and truncation separately from the result list. Only published incidents and approved perimeters reach public readers.</p><a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/site/lib/api.ts" target="_blank" rel="noopener noreferrer">Inspect the public API <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></li></ol>
-<div class="evidence-boundary"><h3>What is demonstrated</h3><p>The linked app demonstrates the public interface; the source links document the implementation. The local operator workflow is documented in the repository. Camera detection still has failed acceptance criteria, and operational readiness is not established.</p><a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/VALIDATION.md" target="_blank" rel="noopener noreferrer">Read validation & limitations <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div></section><section class="case-section" id="challenge" data-reveal><p class="label">01 / The challenge</p><h2>MAKE THE DATA<br>MAKE SENSE.</h2><p>A list of coordinates does not tell much of a story on its own. The goal was to make satellite heat observations easier to understand through a map, useful time filters, and a readable observation list.</p><p>Behind that interface, the data needs a consistent structure. Fetching the observations, handling timestamps, and filtering results are all part of making the experience dependable.</p></section><section class="case-section" id="process" data-reveal><p class="label">02 / The process</p><h2>START SMALL.<br>THEN GO DEEPER.</h2><p>The first approach used Streamlit and Folium to explore the idea. Loading and interaction concerns then led toward Flask and a simpler frontend.</p><p>That transition brought more control over the interface. The backend stays focused on requesting, parsing, and filtering observations, while the frontend gives people a clear way to explore them.</p></section><section class="case-section" id="decisions" data-reveal><p class="label">03 / The decisions</p><h2>CLARITY IS<br>A FEATURE.</h2><p>The map and observation list sit close together, connecting a point with its details. Time filters for 1, 6, 12, and 24 hours narrow the view.</p><p>Straightforward German copy keeps the interface approachable. The user should be able to explore the information without learning the vocabulary of the underlying API.</p></section><section class="case-section" id="status" data-reveal><p class="label">04 / Where it stands</p><h2>A PUBLIC PILOT.<br>STILL LEARNING.</h2><p>Ignis currently focuses on exploring satellite heat observations. The public pilot now adds reviewed mapped perimeters and weather context; the repository documents those workflows and their limitations. Operational alerting remains subject to validation.</p><p>The image above shows the current public platform: the spread model in 3D for an assumed fire near Treuenbrietzen, computed with the app’s exercise weather. It is a model with stated assumptions, not a forecast, and satellite heat detections still do not confirm a wildfire on their own.</p></section><div class="case-lesson" data-reveal><p class="label">Taking it forward</p><blockquote>Good interfaces start with understanding the information behind them.</blockquote><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></div></div></div><a class="next-work" href="/work/orion/"><div><p class="label">Next up / Game systems</p><h2>ORION<span>.</span></h2></div><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div><section class="contact contact-studio" id="contact" aria-labelledby="contact-title"><div class="wrap contact-grid"><div class="contact-story"><p class="label">The next chapter / 2027</p><h2 id="contact-title">Good ideas.<br><em>Better together.</em></h2><p class="contact-intro">I’m looking for an application development apprenticeship. Let’s talk about what we could build.</p><a class="contact-cv" href="/cv/en/">Explore my experience <span>Digital CV</span></a></div><div class="contact-desk"><div class="contact-desk-head"><span class="label">Start a conversation</span><span class="label">David Khaliqi</span></div><a class="desk-email" href="mailto:davidkhaliqi05@gmail.com">davidkhaliqi05@gmail.com</a><button class="copy-email" data-copy type="button"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h10v10H7zM13 7V3H3v10h4"/></svg><span>Copy email</span></button><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p><nav class="contact-profiles" aria-label="Social profiles"><a href="https://github.com/kletterrn/" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/github.svg" width="24" height="24" alt=""><span>GitHub<small>Code & experiments</small></span></a><a href="https://www.linkedin.com/in/davidkhaliqi" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/linkedin.svg" width="24" height="24" alt=""><span>LinkedIn<small>My professional path</small></span></a></nav><p class="contact-learning"><span>Currently learning</span>Google Cybersecurity<br>Professional Certificate</p></div></div></section></main><dialog class="image-dialog" id="image-dialog" aria-labelledby="zoom-title"><div class="dialog-toolbar"><h2 id="zoom-title">Project Ignis / Spread model in 3D</h2><button type="button" data-close-dialog autofocus>Close ×</button></div><img src="/assets/project-ignis-spread.webp" width="1780" height="1364" alt="Full Project Ignis spread model screenshot"></dialog><footer class="footer wrap"><a class="wordmark" href="/" aria-label="Home"><img src="/assets/brand-mark.svg?v=b3e1daabebbf" width="88" height="68" alt=""></a><span>© 2026 David Khaliqi</span><span class="footer-note">A work in progress. Just like me.</span><nav class="legal-links" aria-label="Rechtliches"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav><a class="back-top" href="#top">Back to top <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3m-6 6 6-6 6 6"/></svg></a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Ignis | David Khaliqi</title>
+<meta name="description" content="Satellite observations arrive as coordinates, timestamps, and metadata. Ignis brings them into a map, so their location and timing become easier to explore.">
+<meta property="og:title" content="Project Ignis | David Khaliqi">
+<meta property="og:description" content="Satellite observations arrive as coordinates, timestamps, and metadata. Ignis brings them into a map, so their location and timing become easier to explore.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kletterrn.github.io/work/ignis/">
+<meta property="og:image" content="https://kletterrn.github.io/assets/social.png">
+<meta property="og:image:alt" content="David Khaliqi, with a large dk logo in pink and green">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kletterrn.github.io/work/ignis/">
+<meta name="theme-color" content="#f5f7f6">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/parkinsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header wrap">
+  <a class="mark" href="/" aria-label="David Khaliqi, home"><svg class="inks" viewBox="0 0 350 280" aria-hidden="true"><path class="plate-pink" fill-rule="evenodd" d="M146 0H200V280H146V269A100 100 0 1 1 146 91ZM100 134a46 46 0 1 0 0 92 46 46 0 1 0 0-92z"/><path class="plate-green" d="M146 0H200V158L274 80H344L250 176L350 280H278L200 196V280H146Z"/></svg></a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="/#work">Projects</a>
+    <a href="/#cybersecurity">Security</a>
+    <a href="/#about">About</a>
+    <a href="/cv/en/">CV</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<header class="case-head wrap">
+<a class="back" href="/#work">Back to projects</a>
+<h1>Project Ignis</h1>
+<p class="case-lead">Satellite observations arrive as coordinates, timestamps, and metadata. Ignis brings them into a map, so their location and timing become easier to explore.</p>
+</header>
+<div class="wrap">
+<dl class="case-facts">
+  <div><dt>Status</dt><dd>Public field pilot</dd></div>
+  <div><dt>Focus</dt><dd>Web development &amp; interface design</dd></div>
+  <div><dt>Tools & practice</dt><dd>Python, MapLibre, WebGL, NASA FIRMS</dd></div>
+  <div><dt>Type</dt><dd>ADA Bootcamp project, continued independently</dd></div>
+</dl>
+<section class="field field-pink" aria-label="Screenshot">
+<figure><a href="/assets/project-ignis-spread.webp"><img src="/assets/project-ignis-spread.webp" width="1780" height="1364" alt="Project Ignis spread model: a modelled forest fire with smoke on 3D terrain in Brandenburg, with the villages it would reach"></a>
+<figcaption>The spread model on the current public platform. Select the picture to open it full size.</figcaption></figure>
+</section>
+<div class="case-body">
+  <nav class="toc" aria-label="On this page">
+    <a href="#contribution">What I worked on</a>
+    <a href="#engineering">How the data flows</a>
+    <a href="#challenge">The challenge: making coordinates readable</a>
+    <a href="#process">From Streamlit to Flask</a>
+    <a href="#decisions">Design decisions</a>
+    <a href="#status">Where it stands</a>
+  </nav>
+  <div class="prose">
+<section id="contribution">
+<h2>What I worked on</h2><ul class="bullets">
+<li>Started Project Ignis as my ADA Bootcamp final project, using NASA FIRMS heat observations; continued it independently with a Python operator console and a public web interface.</li>
+<li>Worked through the move from a Streamlit/Folium prototype to a Flask application, with a focus on loading and interaction.</li>
+<li>Shaped the German interface around a map, observation details and time filters, and examined cases where satellite detections can be misleading.</li></ul>
+</section>
+
+<section id="engineering">
+<h2>How the data flows</h2><p>Ignis grew well beyond its first Flask map. The current version separates collection, local review and public access. This diagram documents the repository architecture; it is not a production-readiness certification.</p>
+<p class="actions"><a href="https://kletterrn.github.io/Ignis/" rel="noopener noreferrer" target="_blank">Open public demo</a> <a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/README.md" rel="noopener noreferrer" target="_blank">Read the setup &amp; workflow</a></p>
+<p>Public field pilot · Check the feed status and data age in the app. Heat observations are not confirmed wildfires.</p>
+<h3 class="flow-title">Two input paths, one public read interface</h3>
+<div class="flow">
+<div>
+<p class="when">Scheduled collection</p>
+<h3>Python collector</h3>
+<p>NASA FIRMS + weather → validate → local SQLite → authenticated ingest.</p></div>
+<div>
+<p class="when">Human review</p>
+<h3>Local Flask console</h3>
+<p>Evidence + mapped perimeters → explicit review → publication outbox.</p></div>
+<div>
+<p class="when">Shared API</p>
+<h3>Worker · D1 · R2</h3>
+<p>Role-specific validation; records in D1, selected evidence images in R2. Published incidents and approved perimeters are exposed through read endpoints.</p></div>
+<div>
+<p class="when">Public interface</p>
+<h3>GitHub Pages</h3>
+<p>The browser fetches observations and approved content from the separate API. Pages serves the frontend; it does not execute Python.</p></div></div>
+<p>The steps run in the direction of the data. Public browser reads are separate from authenticated service writes.</p>
+<ol class="steps">
+<li>
+<h3>Validate before display</h3>
+<p>The FIRMS parser checks CSV headers, coordinates, finite values and UTC timestamps. Malformed rows cause an explicit error rather than an apparently complete feed.</p><a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/providers/nasa_firms.py" rel="noopener noreferrer" target="_blank">Inspect CSV validation</a></li>
+<li>
+<h3>Preserve source and state</h3>
+<p>The collector records acquisition/retrieval times and source status, gives observations stable IDs and queues batches for authenticated upload. The local outbox retains failed deliveries for retry.</p><a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/services/collector.py" rel="noopener noreferrer" target="_blank">Inspect collection &amp; retry</a></li>
+<li>
+<h3>Filter at the read boundary</h3>
+<p>The public observations endpoint accepts 1, 6, 12 or 24 hours and known sources. It reports source availability and truncation separately from the result list. Only published incidents and approved perimeters reach public readers.</p><a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/site/lib/api.ts" rel="noopener noreferrer" target="_blank">Inspect the public API</a></li></ol>
+<div class="callout">
+<h3>What is demonstrated</h3>
+<p>The linked app demonstrates the public interface; the source links document the implementation. The local operator workflow is documented in the repository. Camera detection still has failed acceptance criteria, and operational readiness is not established.</p>
+<p class="actions"><a href="https://github.com/kletterrn/Ignis/blob/8e9fa1ff0f346523ef93c4de71c67eb78c95b9e3/VALIDATION.md" rel="noopener noreferrer" target="_blank">Read validation &amp; limitations</a></p></div>
+</section>
+
+<section id="challenge">
+<h2>The challenge: making coordinates readable</h2><p>A list of coordinates does not tell much of a story on its own. The goal was to make satellite heat observations easier to understand through a map, useful time filters, and a readable observation list.</p>
+<p>Behind that interface, the data needs a consistent structure. Fetching the observations, handling timestamps, and filtering results are all part of making the experience dependable.</p>
+</section>
+
+<section id="process">
+<h2>From Streamlit to Flask</h2><p>The first approach used Streamlit and Folium to explore the idea. Loading and interaction concerns then led toward Flask and a simpler frontend.</p>
+<p>That transition brought more control over the interface. The backend stays focused on requesting, parsing, and filtering observations, while the frontend gives people a clear way to explore them.</p>
+</section>
+
+<section id="decisions">
+<h2>Design decisions</h2><p>The map and observation list sit close together, connecting a point with its details. Time filters for 1, 6, 12, and 24 hours narrow the view.</p>
+<p>Straightforward German copy keeps the interface approachable. The user should be able to explore the information without learning the vocabulary of the underlying API.</p>
+</section>
+
+<section id="status">
+<h2>Where it stands</h2><p>Ignis currently focuses on exploring satellite heat observations. The public pilot now adds reviewed mapped perimeters and weather context; the repository documents those workflows and their limitations. Operational alerting remains subject to validation.</p>
+<p>The image above shows the current public platform: the spread model in 3D for an assumed fire near Treuenbrietzen, computed with the app’s exercise weather. It is a model with stated assumptions, not a forecast, and satellite heat detections still do not confirm a wildfire on their own.</p>
+</section>
+  </div>
+</div>
+<a class="next" href="/work/orion/"><span>Next project</span><strong>Orion</strong></a>
+</div>
+</main>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Let’s talk about 2027.</h2>
+    <p class="contact-text">I’m looking for an apprenticeship in application development, starting in 2027.</p>
+    <a class="contact-mail" href="mailto:davidkhaliqi05@gmail.com">davidkhaliqi05@gmail.com</a>
+    <div class="actions">
+      <button class="button" type="button" data-copy>Copy email</button>
+      <a href="/cv/en/">Read my CV</a>
+      <a class="icon-link" href="https://github.com/kletterrn/" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/github.svg" width="22" height="22" alt="">GitHub</a>
+      <a class="icon-link" href="https://www.linkedin.com/in/davidkhaliqi" target="_blank" rel="noopener noreferrer"><img src="/assets/icons/linkedin.svg" width="22" height="22" alt="">LinkedIn</a>
+    </div>
+    <p class="copy-status" id="copy-status" role="status"></p>
+    <footer class="footer">
+      <span>© 2026 David Khaliqi</span>
+      <nav aria-label="Rechtliches" lang="de"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+    </footer>
+  </div>
+</section>
+</body>
+</html>
